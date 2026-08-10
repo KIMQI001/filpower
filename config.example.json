@@ -1,0 +1,8 @@
+{
+  "miners": [
+    "f01234",
+    "f05678"
+  ],
+  "refresh_interval": 60,
+  "log_file": "fil-power.jsonl"
+}

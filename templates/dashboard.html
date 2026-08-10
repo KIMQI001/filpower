@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filecoin Miner Power Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <h1>📊 Filecoin Miner Power</h1>
+            <div class="header-meta">
+                <span id="status-indicator" class="status-dot status-checking"></span>
+                <span id="last-updated">未更新</span>
+                <button id="refresh-btn" class="btn-refresh">手动刷新</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 总览卡片 -->
+        <section class="overview">
+            <div class="stat-card stat-card-primary">
+                <div class="stat-label">总节点数</div>
+                <div class="stat-value" id="stat-total">—</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">总 Raw Power</div>
+                <div class="stat-value" id="stat-total-rbp">—</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">总 QAP</div>
+                <div class="stat-value" id="stat-total-qap">—</div>
+            </div>
+            <div class="stat-card stat-card-warn" id="fault-card" style="display:none;">
+                <div class="stat-label">⚠️ Fault Sectors</div>
+                <div class="stat-value" id="stat-total-fault">—</div>
+            </div>
+        </section>
+
+        <!-- 折线图 -->
+        <section class="chart-section">
+            <h2>算力趋势</h2>
+            <div class="chart-wrapper">
+                <canvas id="power-chart"></canvas>
+            </div>
+        </section>
+
+        <!-- 每个节点的详情卡片 -->
+        <section>
+            <h2>节点详情</h2>
+            <div id="miner-grid" class="miner-grid">
+                <div class="loading">加载中...</div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>数据来源: <a href="https://filfox.info" target="_blank">Filfox API</a></p>
+        <p>本地监控 • 自动刷新: {{ refresh_interval }} 秒</p>
+    </footer>
+
+    <script>
+        window.CONFIG = {
+            miners: {{ miners | tojson }},
+            refreshInterval: {{ refresh_interval }} * 1000
+        };
+    </script>
+    <script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</body>
+</html>
